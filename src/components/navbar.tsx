@@ -7,16 +7,16 @@ const Navbar = () => {
   return (
     <nav className="h-16 border-b bg-background">
       <div className="mx-auto flex h-full max-w-(--breakpoint-xl) items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Logo />
+        {/* <Logo /> */}
 
         {/* Desktop Menu */}
         <NavMenu className="hidden md:block" />
 
         <div className="flex items-center gap-3">
-          <Button className="hidden sm:inline-flex" variant="outline">
+          {/* <Button className="hidden sm:inline-flex" variant="outline">
             Sign In
           </Button>
-          <Button>Get Started</Button>
+          <Button>Get Started</Button> */}
 
           {/* Mobile Menu */}
           <div className="md:hidden">

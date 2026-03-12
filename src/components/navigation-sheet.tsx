@@ -17,7 +17,7 @@ export const NavigationSheet = () => {
         <SheetTitle>Navigation Menu</SheetTitle>
       </VisuallyHidden>
 
-      <SheetTrigger asChild>
+      <SheetTrigger >
         <Button size="icon" variant="outline">
           <Menu />
         </Button>
