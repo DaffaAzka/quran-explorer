@@ -1,5 +1,5 @@
 // src/api/quran.ts
-import type { Surah } from '#/lib/types'
+import type { Ayah, Surah } from '#/lib/types'
 import axios from 'axios'
 
 const api = axios.create({
@@ -7,7 +7,7 @@ const api = axios.create({
   timeout: 10000,
 })
 
-export default async function fetchAllSurah(): Promise<Surah[]> {
+export async function fetchAllSurah(): Promise<Surah[]> {
   try {
     const response = await api.get<{
       data: Surah[]
@@ -15,6 +15,29 @@ export default async function fetchAllSurah(): Promise<Surah[]> {
     return response.data.data
   } catch (error) {
     console.error('Error fetch surah:', error)
+    return Promise.reject(error)
+  }
+}
+
+export async function fetchAllAyahBySurahId(id: string): Promise<Ayah[]> {
+  try {
+    const response = await api.get<{
+      data: Surah
+    }>('/surah/' + id)
+
+    const totalAyah = response.data.data.number_of_ayahs
+
+    const requests = []
+
+    for (let index = 1; index <= totalAyah; index++) {
+      requests.push(api.get<Ayah>(`/surah/${id}/ayah/${index}?lang=id`))
+    }
+
+    const results = await Promise.all(requests)
+
+    return results.map((res) => res.data)
+  } catch (error) {
+    console.error('Error fetch ayah:', error)
     return Promise.reject(error)
   }
 }

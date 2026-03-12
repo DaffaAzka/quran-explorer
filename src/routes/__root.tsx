@@ -54,8 +54,10 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body className="font-sans antialiased wrap-anywhere selection:bg-[rgba(79,184,178,0.24)]">
         <TanStackQueryProvider>
-          {/* <Navbar /> */}
-          {children}
+          <Navbar />
+          <div className="mx-auto w-full max-w-(--breakpoint-xl) mt-8 px-4 mb-4">
+            {children}
+          </div>
           <TanStackDevtools
             config={{
               position: 'bottom-right',
