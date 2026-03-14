@@ -75,15 +75,23 @@ function AyahList({ id }: { id: string }) {
 
   if (isLoading) return <div>Loading...</div>
   return (
-    <div>
-      <div className="flex flex-col gap-4">
-        {data?.map((e) => (
-          <Card key={e.id}>
-            <CardContent className="flex-col flex gap-2 justify-end content-end text-end py-2">
-              <CardTitle>{e.text_uthmani}</CardTitle>
-              <CardDescription>{e.translation}</CardDescription>
-            </CardContent>
-          </Card>
+    <div className='flex flex-col gap-8'>
+      {data?.surah && (
+        <>
+          <div className="flex flex-col gap-1 justify-center text-center">
+            <h1 className="text-3xl">{data?.surah.name_transliteration}</h1>
+            <p className="text-md">{data?.surah.name_latin}</p>
+          </div>
+        </>
+      )}
+
+      <div className="flex flex-col gap-12">
+        {data?.data.map((e) => (
+          <div className="flex flex-col gap-4 justify-end text-end" key={e.id}>
+            <h1 className="text-2xl text-black leading-14">{e.text_uthmani}</h1>
+            <p className="text-sm">{e.translation}</p>
+            <hr className="border-b" />
+          </div>
         ))}
       </div>
     </div>

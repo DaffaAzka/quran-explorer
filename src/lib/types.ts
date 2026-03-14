@@ -24,3 +24,8 @@ export type Ayah = {
   text_uthmani: string
   translation: string
 }
+
+export type AyahResponse = {
+  data: Ayah[]
+  surah: Surah
+}
